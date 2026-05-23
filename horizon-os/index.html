@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Horizon OS v0.1</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <div class="brand-title">Horizon OS</div>
+            <div class="brand-subtitle">IA-humana v0.1</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Secciones">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="cases">Casos</button>
+          <button class="nav-item" data-view="agents">Agentes</button>
+          <button class="nav-item" data-view="atlas">Atlas Console</button>
+          <button class="nav-item" data-view="ledger">Ledger</button>
+          <button class="nav-item" data-view="prospects">Prospectos</button>
+          <button class="nav-item" data-view="decisions">Decisiones</button>
+          <button class="nav-item" data-view="risks">Riesgos</button>
+        </nav>
+        <div class="sidebar-note">
+          <strong>Regla actual</strong>
+          <span>Fase 0 es discovery: escuchar mercado con metodo, no vender.</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Atlas - CEO Copiloto</p>
+            <h1 id="viewTitle">Command Center</h1>
+          </div>
+          <div class="top-actions">
+            <span class="api-status" id="apiStatus">API no verificada</span>
+            <button class="button ghost" id="exportBtn">Exportar JSON</button>
+            <button class="button danger ghost" id="resetBtn">Reset demo</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">Horizon Command Platform</p>
+              <h2>Un sistema operativo para crear y coordinar una empresa basada en agentes.</h2>
+              <p>Casos, agentes, decisiones humanas, riesgos y aprendizaje en un mismo lugar.</p>
+            </div>
+            <div class="hero-card">
+              <span>Proxima accion critica</span>
+              <strong id="nextAction">Completar 20 prospectos y contactar los primeros 10.</strong>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="two-col">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Casos activos</h3>
+                <button class="mini-button" data-view-link="cases">Ver casos</button>
+              </div>
+              <div id="dashboardCases" class="stack"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Decisiones pendientes</h3>
+                <button class="mini-button" data-view-link="decisions">Ver decisiones</button>
+              </div>
+              <div id="dashboardDecisions" class="stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="casesView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Objeto central</p>
+              <h2>Casos</h2>
+            </div>
+            <button class="button" id="newCaseBtn">Nuevo caso</button>
+          </div>
+          <div id="casesList" class="cards-grid"></div>
+        </section>
+
+        <section class="view" id="agentsView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Agent Builder</p>
+              <h2>Crear y versionar agentes</h2>
+            </div>
+            <button class="button" id="newAgentBtn">Nuevo agente</button>
+          </div>
+          <div class="two-col agents-layout">
+            <div id="agentsList" class="cards-grid compact"></div>
+            <form class="panel form-panel" id="agentForm">
+              <div class="panel-header">
+                <h3 id="agentFormTitle">Crear agente</h3>
+                <span class="status-pill" id="agentFormMode">v1.0</span>
+              </div>
+              <input type="hidden" id="agentId" />
+              <div class="form-grid">
+                <label>Nombre<input id="agentName" required /></label>
+                <label>Area<input id="agentArea" required /></label>
+                <label>Estado
+                  <select id="agentStatus">
+                    <option>Activo</option>
+                    <option>En prueba</option>
+                    <option>Borrador</option>
+                    <option>Pausado</option>
+                  </select>
+                </label>
+                <label>Version<input id="agentVersion" value="v1.0" required /></label>
+              </div>
+              <label>Mision<textarea id="agentMission" rows="3" required></textarea></label>
+              <label>Responsabilidades<textarea id="agentResponsibilities" rows="4"></textarea></label>
+              <label>Puede decidir<textarea id="agentCanDecide" rows="3"></textarea></label>
+              <label>Debe escalar<textarea id="agentMustEscalate" rows="3"></textarea></label>
+              <label>Formato obligatorio<textarea id="agentFormat" rows="5"></textarea></label>
+              <label>Prompt base<textarea id="agentPrompt" rows="8"></textarea></label>
+              <div class="form-actions">
+                <button type="submit" class="button">Guardar agente</button>
+                <button type="button" class="button ghost" id="duplicateAgentBtn">Duplicar version</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="atlasView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Atlas Console</p>
+              <h2>Atlas conversa con agentes reales</h2>
+            </div>
+            <div class="top-actions">
+              <button class="button" id="runAgentBtn">Ejecutar agente real</button>
+              <button class="button ghost" id="copyPromptBtn">Copiar prompt</button>
+            </div>
+          </div>
+          <div class="two-col atlas-layout">
+            <form class="panel form-panel" id="atlasForm">
+              <label>Agente destino<select id="atlasAgent"></select></label>
+              <label>Caso<select id="atlasCase"></select></label>
+              <label>Pedido de Atlas<textarea id="atlasRequest" rows="5">Actua como este agente de Horizon. Analiza el caso y entrega una recomendacion siguiendo tu formato obligatorio.</textarea></label>
+              <label>Contexto adicional<textarea id="atlasContext" rows="6" placeholder="Pega aqui outputs previos, respuestas de prospectos o datos del caso."></textarea></label>
+              <button type="submit" class="button">Generar pedido de Atlas</button>
+            </form>
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Prompt listo para usar</h3>
+                <span class="status-pill" id="runStatus">listo</span>
+              </div>
+              <textarea id="generatedPrompt" class="prompt-output" spellcheck="false"></textarea>
+              <div class="response-capture">
+                <label>Respuesta del agente<textarea id="agentResponse" rows="7" placeholder="Aca aparece la respuesta del agente real. Tambien podes pegar una respuesta manual."></textarea></label>
+                <button class="button" id="saveResponseBtn">Guardar respuesta en ledger</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="ledgerView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Trazabilidad</p>
+              <h2>Ledger</h2>
+            </div>
+          </div>
+          <div class="panel table-panel">
+            <table>
+              <thead><tr><th>Fecha</th><th>Caso</th><th>Agente</th><th>Acto</th><th>Tags</th><th>Mensaje</th><th>Proxima accion</th></tr></thead>
+              <tbody id="ledgerRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="prospectsView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Discovery comercial</p>
+              <h2>Prospectos</h2>
+            </div>
+            <button class="button" id="addProspectBtn">Agregar prospecto</button>
+          </div>
+          <div class="panel table-panel">
+            <table>
+              <thead><tr><th>Empresa</th><th>Ciudad</th><th>Tipo</th><th>Dolor probable</th><th>Estado</th><th>Proxima accion</th></tr></thead>
+              <tbody id="prospectRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="decisionsView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Direccion humana</p>
+              <h2>Decisiones</h2>
+            </div>
+          </div>
+          <div id="decisionsList" class="cards-grid"></div>
+        </section>
+
+        <section class="view" id="risksView">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Alertas</p>
+              <h2>Riesgos</h2>
+            </div>
+          </div>
+          <div id="risksList" class="cards-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="caseDialog">
+      <form method="dialog" class="dialog-form" id="caseForm">
+        <h3>Nuevo caso</h3>
+        <label>Nombre<input id="caseName" required /></label>
+        <label>Segmento<input id="caseSegment" /></label>
+        <label>Hipotesis<textarea id="caseHypothesis" rows="4"></textarea></label>
+        <div class="form-grid">
+          <label>Estado<select id="caseStatus"><option>Nuevo</option><option>Discovery</option><option>Activo</option><option>En analisis</option><option>Aprobado</option><option>Frenado</option><option>Cerrado</option></select></label>
+          <label>Prioridad<select id="casePriority"><option>Alta</option><option>Media-Alta</option><option>Media</option><option>Baja</option></select></label>
+        </div>
+        <label>Proxima accion<input id="caseNextAction" /></label>
+        <menu>
+          <button value="cancel" class="button ghost">Cancelar</button>
+          <button value="default" class="button">Crear</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="prospectDialog">
+      <form method="dialog" class="dialog-form" id="prospectForm">
+        <h3>Agregar prospecto</h3>
+        <label>Empresa<input id="prospectCompany" required /></label>
+        <div class="form-grid">
+          <label>Ciudad<input id="prospectCity" /></label>
+          <label>Tipo<input id="prospectType" /></label>
+        </div>
+        <label>Dolor probable<textarea id="prospectPain" rows="3"></textarea></label>
+        <label>Estado<select id="prospectStatus"><option>Pendiente</option><option>Contactado</option><option>Respondio</option><option>Reunion solicitada</option><option>Reunion agendada</option><option>No interesado</option><option>Descartado</option></select></label>
+        <label>Proxima accion<input id="prospectNextAction" /></label>
+        <menu>
+          <button value="cancel" class="button ghost">Cancelar</button>
+          <button value="default" class="button">Agregar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
